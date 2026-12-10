@@ -1,0 +1,93 @@
+:root {
+  --text: #1c1b22;
+  --muted: #55535e;
+  --background: #ffffff;
+  --border: #d9d8df;
+  --accent: #5b2bd1;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999rem;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--background);
+  padding: 0.5rem 1rem;
+}
+
+.shell-header,
+.shell-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+}
+
+.shell-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.shell-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.shell nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.shell nav a[aria-current='page'] {
+  font-weight: 600;
+}
+
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.shell-main {
+  flex: 1;
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2rem);
+}
