@@ -1,16 +1,17 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
+import styles from "./shell.module.css";
 
 // Placeholder until the support address is agreed.
-const SUPPORT_EMAIL = 'support@example.com'
+const SUPPORT_EMAIL = "support@example.com";
 
 export function AppShell() {
   return (
-    <div className="shell">
-      <a className="skip-link" href="#main">
+    <div className={styles.shell}>
+      <a className={styles.skipLink} href="#main">
         Skip to content
       </a>
-      <header className="shell-header">
-        <Link className="brand" to="/">
+      <header className={styles.header}>
+        <Link className={styles.brand} to="/">
           Cool Booking System
         </Link>
         <nav aria-label="Main">
@@ -24,10 +25,10 @@ export function AppShell() {
           <NavLink to="/register">Register</NavLink>
         </nav>
       </header>
-      <main id="main" className="shell-main">
+      <main id="main" className={styles.main}>
         <Outlet />
       </main>
-      <footer className="shell-footer">
+      <footer className={styles.footer}>
         <nav aria-label="Footer">
           <Link to="/events">Browse events</Link>
           <Link to="/my-events/new">Create an event</Link>
@@ -38,5 +39,5 @@ export function AppShell() {
       </footer>
       <ScrollRestoration />
     </div>
-  )
+  );
 }
