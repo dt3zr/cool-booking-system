@@ -1,6 +1,6 @@
 # Cool Booking System Phase 1 implementation plan
 
-**Status** 0.1 Draft  
+**Status** 0.2 Draft  
 **Baselines** [SRS v1.2](requirements/cool-booking-system-srs.md) · [Technical requirements v0.3](requirements/cool-booking-system-technical-requirements.md)
 
 This plan sequences Phase 1 delivery into milestones. Each milestone is a vertical slice: it delivers backend and frontend together and finishes when its acceptance scenarios pass in CI. The backend (`backend/cbsapiservice`) and frontend (`frontend/cool-booking-system`) start as generated scaffolds.
@@ -10,6 +10,7 @@ This plan sequences Phase 1 delivery into milestones. Each milestone is a vertic
 | Version | Date | Summary |
 | --- | --- | --- |
 | 0.1 Draft | 8 December 2026 | Initial milestone plan, ground rules and decision gates. |
+| 0.2 Draft | 10 December 2026 | Added the search rate limit to M2 and raw HTML protection to M3. |
 
 ## Ground rules
 
@@ -85,6 +86,7 @@ Read-only discovery over seeded data.
 - **Notifications (TR-21).** Record notifications in the same transaction and deliver them after commit from a scheduled sender with retries. Messages: verification, password reset, sign-in method linked, and password changed or set.
 - **Account settings.** Edit the display name, change or set a password, and view linked sign-in methods.
 - **Abuse controls.** Bucket4j limits on registration, sign-in, verification resend and password recovery, with configurable placeholder values (OQ-18).
+- **Search rate limit (NFR-SEC-06, TR-08).** A configurable per-IP Bucket4j limit on `GET /api/events`, the public search delivered in M1. Requests over the limit get a 429 `ProblemDetail`, and the catalogue tells the user to retry later.
 - **Indexing.** The `X-Robots-Tag: noindex` filter for private routes.
 - **Acceptance.** AC-05, AC-06, AC-07, AC-20, AC-25. Playwright reads emailed links from the Mailpit API. AC-07 runs against a test OIDC provider stub rather than Google.
 
@@ -92,6 +94,7 @@ Read-only discovery over seeded data.
 
 - **Server-side content checks.**
   - A description sanitiser using the OWASP allow-list, which also produces the plain-text search copy.
+  - Raw HTML protection (TR-11). `EventDetails`, built in M1, renders the stored description as HTML, so every write path must sanitise it before storing it. The sanitiser lands before or with the first API that accepts a description. Tests confirm that scripts, event-handler attributes, links, images and embedded content never reach the database.
   - A URL and domain detector (OQ-19) applied to every free-text field on every save (TR-11).
   - Draft validation (title only) kept separate from publication validation (BR-06–08).
 - **Event APIs.**

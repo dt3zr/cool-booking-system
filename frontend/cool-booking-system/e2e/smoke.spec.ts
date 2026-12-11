@@ -12,15 +12,17 @@ test('[M0] the application shell loads without console errors', async ({ page })
 
   await expect(page.getByRole('link', { name: 'Cool Booking System' })).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
-  await expect(page.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Discover events in Singapore' }),
+  ).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeVisible()
   expect(errors).toEqual([])
 })
 
 test('[M0] a deep link is served by the application', async ({ page }) => {
-  await page.goto('/events/some-show')
+  await page.goto('/events/marina-jazz-nights')
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Event details' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Marina Jazz Nights' })).toBeVisible()
 })
 
 test('[M0] the API returns the seeded categories', async ({ request }) => {

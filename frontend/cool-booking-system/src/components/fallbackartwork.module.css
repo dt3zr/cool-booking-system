@@ -1,0 +1,36 @@
+.artwork {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.violet {
+  color: #5b2bd1;
+}
+
+.teal {
+  color: #0f6e75;
+}
+
+.amber {
+  color: #a35a00;
+}
+
+.rose {
+  color: #a8255a;
+}
+
+.background {
+  fill: currentColor;
+}
+
+.shape {
+  fill: #ffffff;
+  opacity: 0.12;
+}
+
+.star {
+  fill: #ffffff;
+  opacity: 0.75;
+}

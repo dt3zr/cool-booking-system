@@ -1,0 +1,11 @@
+.state {
+  padding: 2rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.state h1,
+.state h2 {
+  margin-top: 0;
+}
