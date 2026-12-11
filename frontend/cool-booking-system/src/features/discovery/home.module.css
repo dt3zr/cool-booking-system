@@ -1,0 +1,87 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.home h2 {
+  margin-top: 0;
+}
+
+.intro h1 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.search label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.search div {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 36rem;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.search button,
+.button {
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categories a {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.categories a:hover {
+  border-color: var(--accent);
+}
+
+.browseAll {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.callToAction {
+  padding: 2rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+}

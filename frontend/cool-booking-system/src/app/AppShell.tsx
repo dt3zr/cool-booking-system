@@ -1,10 +1,26 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from "react-router";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  ScrollRestoration,
+  useNavigation,
+  type Location,
+} from "react-router";
 import styles from "./shell.module.css";
 
 // Placeholder until the support address is agreed.
 const SUPPORT_EMAIL = "support@example.com";
 
+// The catalogue keeps its scroll position per search, so that "Back to events"
+// returns to the same place (FR-CAT-14).
+const scrollKey = (location: Location) =>
+  location.pathname === "/events"
+    ? location.pathname + location.search
+    : location.key;
+
 export function AppShell() {
+  const navigation = useNavigation();
+
   return (
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main">
@@ -26,6 +42,11 @@ export function AppShell() {
         </nav>
       </header>
       <main id="main" className={styles.main}>
+        {navigation.state === "loading" && (
+          <p className={styles.loading} role="status">
+            Loading…
+          </p>
+        )}
         <Outlet />
       </main>
       <footer className={styles.footer}>
@@ -37,7 +58,7 @@ export function AppShell() {
           <a href={`mailto:${SUPPORT_EMAIL}`}>Contact support</a>
         </nav>
       </footer>
-      <ScrollRestoration />
+      <ScrollRestoration getKey={scrollKey} />
     </div>
   );
 }

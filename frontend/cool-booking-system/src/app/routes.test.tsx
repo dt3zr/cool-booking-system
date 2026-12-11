@@ -1,22 +1,25 @@
-import { render, screen } from '@testing-library/react'
-import { createMemoryRouter } from 'react-router'
-import { RouterProvider } from 'react-router/dom'
-import { describe, expect, it } from 'vitest'
-import { routes } from './routes.tsx'
+import { screen } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { detail, stubApi } from '../test/api.ts'
+import { renderAt } from '../test/render.tsx'
 
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  return render(<RouterProvider router={router} />)
-}
+beforeEach(() => {
+  stubApi({
+    '/api/events/some-show': detail({ slug: 'some-show', title: 'Some Show' }),
+    '/api/events/some-show/related': [],
+  })
+})
+
+afterEach(() => vi.unstubAllGlobals())
 
 const robots = () => document.querySelector('meta[name="robots"]')
 
 describe('route table', () => {
   // SRS §5.2
   it.each([
-    ['/', 'Home'],
+    ['/', 'Discover events in Singapore'],
     ['/events', 'Events'],
-    ['/events/some-show', 'Event details'],
+    ['/events/some-show', 'Some Show'],
     ['/events/some-show/report', 'Report listing'],
     ['/my-events', 'My Events'],
     ['/my-events/new', 'Create event'],

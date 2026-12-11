@@ -58,6 +58,11 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		return validationFailure(ex, errors, headers, status, request);
 	}
 
+	@ExceptionHandler(InvalidRequestException.class)
+	ResponseEntity<Object> handleInvalidRequest(InvalidRequestException ex, WebRequest request) {
+		return validationFailure(ex, ex.errors(), new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+	}
+
 	@ExceptionHandler(Exception.class)
 	ProblemDetail handleUnexpected(Exception ex) throws Exception {
 		// Spring Security translates these into 401 and 403 responses.
